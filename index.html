@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Збери букет для мами 💐</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ffe6f0, #fff5cc);
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #d63384;
+}
+
+.flowers, .bouquet {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.flower {
+    font-size: 50px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.flower:hover {
+    transform: scale(1.2);
+}
+
+.bouquet {
+    min-height: 80px;
+    border: 2px dashed #d63384;
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #d63384;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b0256a;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #6f42c1;
+    display: none;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+
+</head>
+<body>
+
+<h1>💐 Збери букет для мами 💐</h1>
+
+<p>Натискай на квіти, щоб додати їх у букет:</p>
+
+<div class="flowers">
+    <div class="flower" onclick="addFlower('🌹')">🌹</div>
+    <div class="flower" onclick="addFlower('🌷')">🌷</div>
+    <div class="flower" onclick="addFlower('🌸')">🌸</div>
+    <div class="flower" onclick="addFlower('🌺')">🌺</div>
+    <div class="flower" onclick="addFlower('🌼')">🌼</div>
+</div>
+
+<h2>Твій букет:</h2>
+<div class="bouquet" id="bouquet"></div>
+
+<button onclick="giveBouquet()">Подарувати мамі ❤️</button>
+
+<div class="message" id="message">
+    💖 Мамо, вітаю тебе з 8 Березня!  
+    Дякую за твою любов і турботу! 💖
+</div>
+
+<script>
+function addFlower(flower) {
+    const bouquet = document.getElementById("bouquet");
+    bouquet.innerHTML += `<span style="font-size:40px;">${flower}</span>`;
+}
+
+function giveBouquet() {
+    const bouquet = document.getElementById("bouquet");
+    const message = document.getElementById("message");
+
+    if (bouquet.innerHTML === "") {
+        alert("Спочатку зберіть букет 🌸");
+    } else {
+        message.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
